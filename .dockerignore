@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!deploy/
+!deploy/**
+**/node_modules
+**/dist
+**/.env*
+**/test-results
+**/__pycache__
+**/*.db*
+**/.pytest_cache
+**/*.sqlite3*

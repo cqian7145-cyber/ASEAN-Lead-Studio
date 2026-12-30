@@ -1,0 +1,54 @@
+body {
+  font: 14px/1.55 system-ui;
+  color: #15343b;
+  padding: 14px;
+  min-width: 290px;
+  margin: auto;
+}
+header {
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0e3541;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+label {
+  display: block;
+  margin: 9px 0;
+  font-size: 12px;
+}
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 9px;
+  box-sizing: border-box;
+  border: 1px solid #d8e4e5;
+  border-radius: 6px;
+  color: inherit;
+}
+textarea {
+  min-height: 100px;
+}
+button {
+  background: #007d70;
+  color: white;
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+details {
+  margin: 14px 0;
+}
+summary {
+  cursor: pointer;
+}
+#info {
+  color: #916021;
+  overflow-wrap: anywhere;
+}

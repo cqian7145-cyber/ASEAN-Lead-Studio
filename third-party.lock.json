@@ -1,0 +1,128 @@
+{
+  "repositories": [
+    {
+      "name": "twentyhq/twenty",
+      "commit": "aa9afd2e21d605ecaabcfe01d935d661dcb5b136",
+      "license": "AGPL-3.0 with enterprise exclusions and MIT packages",
+      "source": "https://github.com/twentyhq/twenty/tree/aa9afd2e21d605ecaabcfe01d935d661dcb5b136",
+      "reviewed": [
+        "README.md",
+        "LICENSE",
+        "packages/twenty-server/package.json",
+        "packages/twenty-docs/developers/extend/api.mdx",
+        "packages/twenty-docs/developers/extend/webhooks.mdx",
+        "packages/twenty-docker/docker-compose.yml",
+        "packages/twenty-server/src/engine/api/rest/core/controllers/rest-api-core.controller.ts",
+        "packages/twenty-server/src/engine/core-modules/workspace/workspace.entity.ts",
+        "packages/twenty-server/src/modules/company/standard-objects/company.workspace-entity.ts",
+        "packages/twenty-server/src/modules/person/standard-objects/person.workspace-entity.ts",
+        "packages/twenty-server/src/modules/opportunity/standard-objects/opportunity.workspace-entity.ts",
+        "packages/twenty-server/src/modules/note/standard-objects/note.workspace-entity.ts",
+        "packages/twenty-server/src/modules/note/standard-objects/note-target.workspace-entity.ts"
+      ]
+    },
+    {
+      "name": "unclecode/crawl4ai",
+      "commit": "ae5bf8403c68688cd2893b5890d32d4dda7cfb19",
+      "license": "Apache-2.0 with appended attribution",
+      "source": "https://github.com/unclecode/crawl4ai/tree/ae5bf8403c68688cd2893b5890d32d4dda7cfb19",
+      "reviewed": [
+        "README.md",
+        "LICENSE",
+        "sbom/sbom.cdx.json",
+        "pyproject.toml",
+        "requirements.txt",
+        "deploy/docker/schemas.py",
+        "deploy/docker/server.py",
+        "deploy/docker/api.py",
+        "crawl4ai/docker_client.py",
+        "crawl4ai/async_webcrawler.py",
+        "crawl4ai/async_dispatcher.py",
+        "crawl4ai/deep_crawling/bfs_strategy.py",
+        "crawl4ai/extraction_strategy.py",
+        "crawl4ai/async_configs.py"
+      ]
+    },
+    {
+      "name": "gosom/google-maps-scraper",
+      "commit": "6432a0ebf65fbc2a8cd56fb952b68e0514a6c78b",
+      "license": "MIT",
+      "source": "https://github.com/gosom/google-maps-scraper/tree/6432a0ebf65fbc2a8cd56fb952b68e0514a6c78b",
+      "reviewed": [
+        "README.md",
+        "LICENSE",
+        "go.mod",
+        "Dockerfile",
+        "gmaps/entry.go",
+        "gmaps/identity.go",
+        "grid/grid.go",
+        "web/job.go",
+        "api/api.go",
+        "deduper/hashmap.go",
+        "rqueue/worker_jobs.go"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "repository": "gosom/scrapemate",
+      "ref": "v1.5.0",
+      "licenseUrl": "https://github.com/gosom/scrapemate/blob/v1.5.0/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "go-chi/chi",
+      "ref": "v5.5.0",
+      "licenseUrl": "https://github.com/go-chi/chi/blob/v5.5.0/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "google/uuid",
+      "ref": "v1.6.0",
+      "licenseUrl": "https://github.com/google/uuid/blob/v1.6.0/LICENSE",
+      "license": "BSD"
+    },
+    {
+      "repository": "jackc/pgx",
+      "ref": "v5.9.2",
+      "licenseUrl": "https://github.com/jackc/pgx/blob/v5.9.2/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "mxschmitt/playwright-go",
+      "ref": "v0.6401.0",
+      "licenseUrl": "https://github.com/mxschmitt/playwright-go/blob/v0.6401.0/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "typeorm/typeorm",
+      "ref": "0.3.31",
+      "licenseUrl": "https://github.com/typeorm/typeorm/blob/0.3.31/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "nestjs/nest",
+      "ref": "v12.3.0",
+      "licenseUrl": "https://github.com/nestjs/nest/blob/v12.3.0/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "taskforcesh/bullmq",
+      "ref": "v5.78.0",
+      "licenseUrl": "https://github.com/taskforcesh/bullmq/blob/v5.78.0/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "redis/ioredis",
+      "ref": "v5.10.1",
+      "licenseUrl": "https://github.com/redis/ioredis/blob/v5.10.1/LICENSE",
+      "license": "MIT"
+    },
+    {
+      "repository": "microsoft/playwright-python",
+      "ref": "v1.64.1",
+      "licenseUrl": "https://github.com/microsoft/playwright-python/blob/v1.64.1/LICENSE",
+      "license": "Apache-2.0"
+    }
+  ]
+}

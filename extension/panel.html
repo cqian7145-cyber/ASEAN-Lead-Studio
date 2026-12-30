@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>ASEAN 采销伴侣</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>ASEAN · Lead Studio <button id="side">侧边栏</button></header>
+    <details id="cfg">
+      <summary>工作空间连接</summary>
+      <label
+        >工作台地址<input id="base" type="url" value="http://127.0.0.1:8000"
+      /></label>
+      <label
+        >空间 Token<input
+          id="token"
+          type="password"
+          placeholder="从团队设置复制" /></label
+      ><button id="save">授权并保存</button>
+    </details>
+    <label
+      >线索市场<select id="market">
+        <option>SG</option>
+        <option>MY</option>
+        <option>VN</option>
+        <option>TH</option>
+        <option>ID</option>
+        <option>PH</option>
+      </select></label
+    >
+    <button id="inspect">读取当前页面</button>
+    <p id="info" role="status"></p>
+    <form id="preview" hidden>
+      <strong id="kind"></strong>
+      <div id="fields"></div>
+      <button>确认入库</button>
+    </form>
+    <script src="panel.js"></script>
+  </body>
+</html>

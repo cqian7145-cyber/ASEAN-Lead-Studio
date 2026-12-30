@@ -1,0 +1,30 @@
+name: studio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: python start.py --check
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: |
+          .venv-studio/bin/python -m uvicorn app.main:app --app-dir backend --port 8078 &
+          curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8078/health
+          STUDIO_WRITE_TEST=1 npm --prefix frontend run e2e
+      - run: |
+          python start.py --configure
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 180
+          python deploy/smoke.py
+      - if: always()
+        run: docker compose down
+      - run: npm --prefix frontend audit --omit=dev --audit-level=high
+      - run: pipx run pip-audit -r backend/requirements.txt

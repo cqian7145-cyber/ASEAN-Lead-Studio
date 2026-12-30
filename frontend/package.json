@@ -1,0 +1,30 @@
+{
+  "name": "asean-lead-studio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run src",
+    "e2e": "playwright test",
+    "extension": "node ../extension/validate.cjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.85.0",
+    "lucide-react": "^0.575.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^24",
+    "typescript": "~5.9.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.0.0",
+    "@playwright/test": "^1.55.0",
+    "prettier": "^3.6.2",
+    "lightningcss": "^1.33.0"
+  }
+}

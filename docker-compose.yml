@@ -1,0 +1,68 @@
+name: asean-studio
+x-common: &common
+  build:
+    context: .
+    target: api
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+asyncpg://studio:${STUDIO_PASSWORD:?run setup first}@db:5432/studio
+    REDIS_URL: redis://redis:6379/0
+    FORWARDED_ALLOW_IPS: "*"
+    POSTGRES_PASSWORD: ""
+    STUDIO_PASSWORD: ""
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      STUDIO_PASSWORD: ${STUDIO_PASSWORD:?required}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d studio"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      retries: 15
+    restart: unless-stopped
+  api:
+    <<: *common
+    command: ["sh","-ec","python -m alembic -c backend/alembic.ini upgrade head && exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      retries: 15
+  worker:
+    <<: *common
+    command: ["python","-m","app.pipeline.worker"]
+    depends_on:
+      api: {condition: service_healthy}
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:80"
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  db-data:
+  redis-data:

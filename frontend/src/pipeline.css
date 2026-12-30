@@ -1,0 +1,147 @@
+aside nav {
+  margin-top: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #436473 transparent;
+}
+aside nav button {
+  padding: 9px 14px;
+  margin-bottom: 2px;
+}
+aside nav button:nth-child(13) {
+  margin-top: 18px;
+  border-top: 1px solid #35535b;
+  border-radius: 0;
+  padding-top: 18px;
+}
+.tools {
+  position: relative;
+}
+.tools input {
+  border: none;
+  width: 155px;
+  flex: 0 1 auto !important;
+  padding-inline: 0;
+}
+.tools button {
+  padding: 6px 9px;
+}
+.pop {
+  position: absolute;
+  z-index: 6;
+  top: 45px;
+  left: 0;
+  width: min(340px, 90vw);
+  max-height: 360px;
+  overflow: auto;
+  box-shadow: 0 8px 40px #1236401a;
+  display: grid;
+  gap: 8px;
+}
+.hero {
+  background: linear-gradient(105deg, #effaf8, #fff);
+  border-left: 4px solid #278873;
+  padding: 26px;
+}
+.hero h2 {
+  margin: 7px 0;
+  font-size: 23px;
+}
+.hero small {
+  color: #207765;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  font-size: 11px;
+}
+.hero p {
+  margin: 0;
+}
+.kpis,
+.twocol,
+.fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kpis {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0;
+  gap: 1px;
+  background: #e6eeee;
+  overflow: hidden;
+}
+.kpis div {
+  padding: 18px 20px;
+  background: white;
+}
+.kpis strong {
+  display: block;
+  font-size: 26px;
+  color: #183c49;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+  letter-spacing: -0.025em;
+}
+.kpis div:nth-child(3) strong,
+.kpis div:nth-child(7) strong {
+  color: #0c816e;
+}
+.fields {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  margin-block: 10px;
+}
+.fields > * {
+  min-width: 0;
+}
+.quiet {
+  text-align: center;
+  padding: 26px 16px;
+  background: #f5f8f9;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+article small,
+td small {
+  display: block;
+  max-width: 34ch;
+  white-space: normal;
+}
+.twocol h2 svg {
+  vertical-align: middle;
+  margin-right: 6px;
+  color: #198470;
+}
+.row select,
+.row input,
+section select {
+  max-width: 100%;
+}
+.kanban article form {
+  margin-bottom: 10px;
+}
+@media (max-width: 1050px) {
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .twocol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpis div {
+    padding: 12px;
+  }
+  .kpis strong {
+    font-size: 21px;
+  }
+  aside nav button:nth-child(13) {
+    margin: 0;
+    border: none;
+    padding: 9px 14px;
+  }
+  .tools input {
+    width: 135px;
+  }
+}
